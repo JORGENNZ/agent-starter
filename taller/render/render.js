@@ -26,7 +26,7 @@ const { chromium } = require('playwright');
       const g = new T.BufferGeometry();
       g.setAttribute('position', new T.Float32BufferAttribute(m.v, 3));
       g.setIndex(m.f);
-      const gf = g.toNonIndexed(); gf.computeVertexNormals();  // normales por cara: aristas nítidas
+      let gf; if (m.suave) { gf = g; gf.computeVertexNormals(); } else { gf = g.toNonIndexed(); gf.computeVertexNormals(); }  // suave: normales promediadas (formas orgánicas)
       const mat = new T.MeshStandardMaterial({ color: m.color, roughness: m.rugosidad ?? 0.75,
         metalness: m.metal ?? 0, transparent: (m.opacidad ?? 1) < 1, opacity: m.opacidad ?? 1 });
       if (m.emisivo) { mat.emissive = new T.Color(m.emisivo); mat.emissiveIntensity = m.intensidad ?? 2.0; }

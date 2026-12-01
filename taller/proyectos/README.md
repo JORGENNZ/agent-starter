@@ -453,3 +453,30 @@ Carpeta `tarjetero-rehavite/columna/` · `python3 taller/proyectos/tarjetero-reh
 - **Columna:** de pie, capa de 0.12–0.16 mm, con **soportes de árbol (tree/organic)** solo en las apófisis.
   Usa 3 paredes y 15 % de relleno.
 - **Armado:** mete la espiga en la base. Si queda floja, ponle una gota de pegamento.
+
+---
+
+## 14. Tarjetero Rehavité "Equilibrio" — piedras pulidas en forma de columna
+Carpeta `tarjetero-rehavite/equilibrio/` · `python3 taller/proyectos/tarjetero-rehavite/equilibrio/modelo.py`
+
+**Concepto:** una columna estilizada hecha de piedras pulidas en equilibrio. Cada piedra sugiere una vértebra
+(con una cola suave atrás) y entre ellas van discos delgados en verde Rehavité. Habla de columna y de equilibrio
+al mismo tiempo, sin detalle anatómico.
+
+**Piezas:**
+- `torre`: 6 piedras con sus discos, de 72 mm de alto, con espiga.
+- `base`: piedra aplanada de 168 × 100 × 22 mm, de canto suave, con el texto grabado en el frente,
+  la ranura para 30 tarjetas y el NFC.
+- `texto-relleno` y `discos-solo-color`: piezas auxiliares para imprimir con AMS (texto y discos de otro color).
+
+**El modelo revisa:** que la torre no choque con la base, que las tarjetas no choquen con nada y que el texto no tenga trazos menores a 0.4 mm.
+
+**NFC:** el hueco va de Z 20.40 a 21.40. **Pausa antes de la capa 108 (Z = 21.60 mm)** en la base,
+con capa de 0.20 mm.
+
+**Impresión:**
+- **Torre:** de pie, capa de 0.12 mm, soportes de árbol solo bajo las colas.
+- **Base:** boca arriba, sin soportes, con *ironing* arriba.
+- **Acabados:**
+  - **Marfil:** PLA mate marfil, con los discos y el texto en verde o gris (por AMS, o pintados).
+  - **Nogal:** base en PLA tipo madera (*wood fill*) o PLA café mate, torre marfil.
