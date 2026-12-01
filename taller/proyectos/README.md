@@ -359,3 +359,63 @@ o una segunda pieza. Incluye 4 sujetalibros de medio arco a juego.
      hace que el MDF se vea fino.
 
 **⚠️ Ancla a la pared** con los 2 barrenos de la repisa de arriba.
+
+---
+
+## 12. Tarjetero Rehavite con NFC — impresión 3D (P2S o A2L), PLA mate
+Carpeta `tarjetero-rehavite/` · `python3 taller/proyectos/tarjetero-rehavite/modelo.py`
+
+**Archivos:**
+- `tarjetero-completo.3mf`: una sola pieza, un color.
+- `tarjetero-2colores.3mf`: cuerpo + relieve como piezas separadas, para AMS.
+- `tarjetero-cuerpo.stl` y `tarjetero-relieve.stl`.
+- Vistas: `vista.png` y `corte-nfc.png`.
+
+**El diseño:** 104 × 67 × 38 mm.
+- Tarjetas de 9 × 5 cm paradas a 12°. Caben unas 35; el modelo verifica que no choquen.
+- Muesca al frente para sacar tarjetas con el pulgar.
+- El respaldo sube de izquierda a derecha, como una "curva de recuperación".
+- Al frente, una **zona de toque** con la marca *Rehavite · REHABILITACIÓN* y un ícono de ondas, en relieve de 0.6 mm.
+- Debajo del ícono va la **etiqueta NFC**, a 0.6 mm de la superficie.
+- Tipografía Inter Display. El modelo verifica que ningún trazo mida menos de 0.4 mm (lo mínimo que imprime la boquilla).
+
+### Etiqueta NFC
+- Usa **NTAG215 o NTAG213 tipo moneda, de 25 mm × 1 mm**.
+- Si usas calcomanía (~0.5 mm), pon `NFC["grosor"] = 0.4` y vuelve a correr el script: la capa de la pausa se recalcula.
+- **Grábala ANTES de imprimir** con la app *NFC Tools* (Android o iPhone): *Escribir → Agregar registro → URL*. Puede ser:
+  - WhatsApp del consultorio: `https://wa.me/52XXXXXXXXXX`
+  - Liga de agenda o citas
+  - Ubicación en Google Maps
+  - Reseñas de Google
+  - Tarjeta digital (vCard)
+
+  Pruébala con tu celular. Si quieres poder cambiar la liga después, usa una URL tuya que redirija (un acortador
+  editable) en lugar de la liga final.
+
+### La pausa (perfil 0.20 mm Standard, primera capa 0.20)
+- El hueco del NFC va de **Z 7.40 a Z 8.40 mm**.
+- **Pausa antes de la capa 43 (Z = 8.60 mm)**, que es la primera capa que tapa el hueco.
+
+**En Bambu Studio:**
+1. Abre el 3MF, rebana (*Slice*) y ve a la vista previa.
+2. En la barra de capas de la derecha, sube hasta **43 (8.60)**.
+3. Clic derecho en el "+" → **Add pause** (*Agregar pausa*). Debe quedar marcada en 8.60.
+4. Imprime. Cuando se pause:
+   - mete la etiqueta en el hueco (entra justa, plana y al ras);
+   - si quieres, ponle un punto de pegamento o un pedacito de cinta Kapton;
+   - **no toques la cama** y dale *Reanudar* en la pantalla o en Bambu Handy.
+
+Si cambias el grosor de la etiqueta, el script imprime la capa nueva:
+`>>> PAUSA antes de la capa N (Z = …)`.
+
+### Color
+- **Un color:** PLA mate. Blanco hueso, con o sin relieve verde azulado, se ve clínico y limpio.
+- **Dos colores con AMS:** abre `tarjetero-2colores.3mf`.
+  - Si Bambu Studio pregunta, acepta cargarlo como **un objeto de varias partes**; si no, junta las dos piezas con
+    *Assemble*.
+  - Asigna el filamento 2 a la parte "relieve". El relieve solo sube 0.6 mm, así que cambia de color pocas capas.
+- **Sin AMS:** no conviene cambiar de color por capa (también se pintaría el respaldo). Mejor deja un solo color.
+
+### Ajustes de impresión
+PLA, 3 paredes, relleno de 15 %, sin soportes y con *ironing* en la superficie superior para que la zona de
+toque quede lisa. Al pausar, el hueco queda abierto unos minutos y no pasa nada.
