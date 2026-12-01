@@ -419,3 +419,37 @@ Si cambias el grosor de la etiqueta, el script imprime la capa nueva:
 ### Ajustes de impresión
 PLA, 3 paredes, relleno de 15 %, sin soportes y con *ironing* en la superficie superior para que la zona de
 toque quede lisa. Al pausar, el hueco queda abierto unos minutos y no pasa nada.
+
+---
+
+## 13. Tarjetero Rehavité — columna lumbar (versión aprobada en dirección)
+Carpeta `tarjetero-rehavite/columna/` · `python3 taller/proyectos/tarjetero-rehavite/columna/modelo.py`
+(tarda ~1.5 min; requiere `pip install scikit-image scipy`)
+
+**Archivos:**
+- `columna.3mf` / `.stl`: 4 vértebras lumbares orgánicas con sus discos, en una sola pieza con espiga.
+- `base.3mf` / `.stl`: base ovalada de 160 × 100 × 18 mm, con el texto grabado al frente, la ranura para
+  tarjetas, el respaldo curvo, el hueco para la espiga y el NFC.
+- `texto-relleno.stl` y `base-con-texto-2colores.3mf`: el texto como pieza aparte, para imprimirlo de otro
+  color con AMS.
+- Vistas: `vista.png`, `vista-perfil.png` y `vertebra.png`.
+
+**Revisiones del modelo:**
+- La columna sale en una sola pieza y su espiga entra en el hueco de la base.
+- Caben 30 tarjetas sin chocar.
+- El texto no tiene ningún trazo menor a 0.4 mm. El acento de la Ó se engrosa solo, lo justo.
+
+### NFC y pausa (perfil 0.20 mm)
+- **Pausa antes de la capa 88 (Z = 17.60 mm)**, en la **base**.
+- El hueco va de Z 16.40 a 17.40 y es para una etiqueta NTAG213/215 tipo moneda, de 25 × 1 mm.
+- Está al frente a la derecha, debajo del ícono de ondas grabado.
+- Graba la etiqueta antes de imprimir (*NFC Tools → Escribir → URL*) y pruébala.
+
+### Impresión
+- **Material:** PLA mate color marfil (*Ivory White* o similar). Es el que más se parece a hueso.
+- **Base:** boca arriba, sin soportes, con *ironing* en la cara de arriba. El texto queda grabado en el canto.
+  - **Texto de color con AMS:** abre `base-con-texto-2colores.3mf` y asigna el filamento gris o negro a la parte "texto".
+  - **Sin AMS:** pinta el grabado con acrílico gris oscuro y limpia el exceso con un trapo húmedo.
+- **Columna:** de pie, capa de 0.12–0.16 mm, con **soportes de árbol (tree/organic)** solo en las apófisis.
+  Usa 3 paredes y 15 % de relleno.
+- **Armado:** mete la espiga en la base. Si queda floja, ponle una gota de pegamento.
