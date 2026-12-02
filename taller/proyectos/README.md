@@ -480,3 +480,25 @@ con capa de 0.20 mm.
 - **Acabados:**
   - **Marfil:** PLA mate marfil, con los discos y el texto en verde o gris (por AMS, o pintados).
   - **Nogal:** base en PLA tipo madera (*wood fill*) o PLA café mate, torre marfil.
+
+---
+
+## 15. Tarjetero Rehavité "Transformación" — de la anatomía a la piedra pulida
+Carpeta `tarjetero-rehavite/transformacion/` · `python3 taller/proyectos/tarjetero-rehavite/transformacion/modelo.py`
+
+**Concepto:** es la columna lumbar de la referencia, pero de abajo hacia arriba cada vértebra se transforma.
+La primera es anatómica; en las de en medio las apófisis se acortan y redondean; la última es piedra pulida.
+Es la metáfora de la rehabilitación: de la lesión a la recuperación.
+
+**Piezas:**
+- columna: 109 mm de alto, una sola pieza con espiga. El cuerpo vertebral se conserva como núcleo estructural.
+- base: 172 × 108 × 20 mm, de canto suave, con el texto grabado al frente, la ranura para 30 tarjetas y el NFC.
+
+**El modelo revisa:**
+- que la columna sea una sola pieza (si quedan astillas sueltas menores a 50 mm³, las elimina);
+- que la columna no choque con la base;
+- que las tarjetas no choquen con nada.
+
+**NFC:** pausa antes de la capa 98 (Z = 19.60 mm) en la base.
+
+**Pendiente para la versión final:** limpiar unas aletas delgadas en las vértebras de transición.
